@@ -6,11 +6,12 @@
 <title>Syncra - self-hostable sync for offline-first apps</title>
 <meta name="description" content="Syncra is a self-hostable sync engine built on Yjs: server, client SDK and dashboard for offline-first apps." />
 <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+<!--SEO-->
 <link rel="preload" as="image" href="/images/notes.png" />
 <link rel="preload" as="image" href="/images/dashboard.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Raleway:wght@800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   :root {
     --ivory: #FAF8F3; --ink: #08090B; --lime: #CDF22B;
@@ -390,6 +391,42 @@
     .sc.on, .sc.on .chips .lg.a, .sc.on .mini, .pt, .sc.on .lane i, .vid::before, .vid::after, .sc.on .cu, .sc.on .rip::before, .sc.on .rip::after, .sc.on .hub img { animation: none; }
   }
 
+  /* ---- light hero: only the first screen is light; everything below stays dark. Tokens are scoped to .top. ---- */
+  .top { --ink-2: #fff; --muted-dark: #5E6068; --sky: #2F8FE6; --lime-d: #8DB600; --olive: #587000; --tint: #F1EFE6; color: var(--ink); background: radial-gradient(40% 50% at 78% 34%, #cdf22b4d, transparent 70%), radial-gradient(45% 55% at 2% 98%, #7cc4ff33, transparent 70%); } /* no base colour: the page-wide network canvas shows through */
+  .top::before { display: none; }
+  .top nav .links { color: var(--muted); }
+  .top nav .links a:hover, .top .facts a:hover { color: var(--ink); }
+  .top a:focus-visible, .top .btn:focus-visible, .hero button:focus-visible, .hero input:focus-visible { outline-color: var(--ink); }
+  .hero .eyebrow { margin-bottom: 1rem; color: var(--olive); }
+  .sub { color: var(--muted); }
+  .top .btn.on-dark, .top .btn.on-dark.primary { border-color: var(--ink); color: var(--ink); }
+  .sim { background: #fff; border-color: var(--line); color: var(--ink); box-shadow: 0 40px 70px -35px #08090b52, 0 2px 8px #08090b14; }
+  .sim-bar { background: var(--tint); border-bottom: 1px solid var(--line); }
+  .dev { background: var(--ivory); border-color: var(--line); }
+  .dev.pulse { border-color: var(--lime-d); box-shadow: 0 0 0 3px #cdf22b55; }
+  .dev-h > span:first-child::before, .st::before { background: var(--lime-d); }
+  .dev + .dev .dev-h > span:first-child::before { background: var(--sky); }
+  .st.offline::before { background: none; }
+  .st.merged { color: var(--olive); }
+  .replay, .net { border-color: #cfcabb; color: var(--ink); }
+  .replay:hover, .net:hover, .net[aria-pressed=true] { color: var(--ink); border-color: var(--ink); }
+  .sim-log { color: var(--ink); border-top-color: var(--line); }
+  /* glass nav and glass buttons */
+  .top nav, .hero .cta .btn:not(.primary) { background: linear-gradient(135deg, #ffffffa8, #ffffff4d); -webkit-backdrop-filter: blur(18px) saturate(1.7); backdrop-filter: blur(18px) saturate(1.7); border: 1px solid #ffffffb3; box-shadow: 0 10px 34px -14px #08090b40, inset 0 1px 0 #fff, inset 0 -1px 0 #08090b0f; }
+  .top .btn.on-dark:not(.primary) { border-color: #08090b; }
+  .top nav { margin-top: .9rem; padding: .55rem .65rem .55rem 1.1rem; border-radius: 999px; }
+  .hero .cta { gap: .75rem; }
+  .hero .cta .btn { padding: .75rem 1.4rem; border-radius: 999px; transition: background-color .25s, transform .35s cubic-bezier(.3, 1.3, .5, 1), box-shadow .25s; }
+  .hero .cta .btn.primary { border-color: #8db60099; box-shadow: 0 10px 28px -10px #8db600b3, inset 0 1px 0 #ffffffb3; }
+  .hero .cta .btn:hover { background: var(--lime); transform: translateY(-2px) scale(1.03); box-shadow: 0 14px 30px -10px #8db600b3, inset 0 1px 0 #ffffffb3; }
+  /* headline: Raleway, so the first frame has its own voice */
+  .top h1 { font: 800 clamp(2.3rem, 4vw, 3.3rem)/1.08 Raleway, Inter, sans-serif; letter-spacing: -.035em; }
+  /* a lime pill slides to whichever nav link is hovered or focused (see the script at the end) */
+  .top nav .links { position: relative; gap: .15rem; }
+  .top nav .links a { position: relative; z-index: 1; padding: .4rem .85rem; border-radius: 999px; }
+  .top nav .links .pill { position: absolute; z-index: 0; left: 0; top: 0; width: 0; height: 0; border-radius: 999px; background: var(--lime); box-shadow: inset 0 1px 0 #ffffffb3, 0 6px 16px -4px #8db600a6; opacity: 0; pointer-events: none; transition: transform .35s cubic-bezier(.3, 1.3, .5, 1), width .35s cubic-bezier(.3, 1.3, .5, 1), height .35s, opacity .2s; }
+  .top nav .links a:hover, .top nav .links a:focus-visible { color: var(--ink); }
+
   /* ---- loading screen: the hero's timeline on a fast loop; shown only when JS runs (html.loading).
      Exit: the screen splits along the timeline, the top half lifting with a lime edge and the bottom half dropping
      with a blue edge (the branch, at full size), and the hero comes into focus between them. The page takes clicks
@@ -465,32 +502,28 @@
   <nav aria-label="Main">
     <a class="brand" href="/"><img src="/logo.svg" alt="" width="30" height="30" />syncra</a>
     <div class="links">
+      <i class="pill" aria-hidden="true"></i>
       <a href="#story">Watch</a>
       <a href="#problem">Why</a>
       <a href="#landscape">Compare</a>
       <a href="#features">Features</a>
       <a href="/docs/">Docs</a>
+      <a href="/contact/">Contact</a>
       <a class="gh" href="https://github.com/munawwar-ali/syncra">GitHub</a>
     </div>
   </nav>
 
   <header class="hero">
     <div>
+      <p class="eyebrow">Sync engine · Yjs · your Postgres</p>
       <h1>Sync that works when the network doesn't.</h1>
-      <p class="sub">Syncra is an open-source sync engine you host yourself: a server, a client SDK and a dashboard. Edits are saved on the device first, sent when there is a connection, and merged by Yjs.</p>
+      <p class="sub">Self-hosted sync for offline-first apps. Edits save on the device, sync when there is a connection, and merge without conflicts.</p>
       <div class="cta">
         <a class="btn on-dark primary" href="/docs/getting-started.html">Get started</a>
         <a class="btn on-dark" href="/notes/">Open the live demo</a>
       </div>
-      <div class="clone mono">
-        <code id="cmd" aria-label="Commands to run Syncra locally"><span>git clone <i>https://github.com/</i><wbr><i>munawwar-ali/syncra</i></span><span>cd syncra</span><span>pnpm install &amp;&amp; pnpm dev</span></code>
-        <button type="button" id="cp">Copy</button>
-        <span class="sr" id="cpSay" aria-live="polite"></span>
-      </div>
       <ul class="facts">
         <li>Apache-2.0</li>
-        <li>Merging by <a href="https://yjs.dev">Yjs</a></li>
-        <li>Data in your Postgres</li>
         <li><a class="gh" href="https://github.com/munawwar-ali/syncra">GitHub</a><span id="stars"></span></li>
       </ul>
     </div>
@@ -839,7 +872,7 @@
   <div class="wrap">
     <span class="brand"><img src="/logo.svg" alt="" width="22" height="22" />syncra</span>
     <span>Demo hosting is free, so the server sleeps when idle and the first request can take up to a minute.</span>
-    <span class="r"><a href="/docs/">Docs</a><a href="/docs/faq.html">FAQ</a><a class="gh" href="https://github.com/munawwar-ali/syncra">GitHub</a></span>
+    <span class="r"><a href="/docs/">Docs</a><a href="/docs/faq.html">FAQ</a><a href="/contact/">Contact</a><a class="gh" href="https://github.com/munawwar-ali/syncra">GitHub</a></span>
   </div>
 </footer>
 
@@ -963,11 +996,11 @@
   const makeRibbon = (cv, o) => {
     const cx = cv && cv.getContext && cv.getContext('2d');
     if (!cx) return { start() {}, stop() {}, add() {} }; // no canvas: the static lit background stays
-    const N = 240, SECS = o.secs, LIME = '#CDF22B', SKY = '#7CC4FF';
+    const N = 240, SECS = o.secs, LIME = o.light ? '#8DB600' : '#CDF22B', SKY = o.light ? '#2F8FE6' : '#7CC4FF', BASE = o.light ? '#FAF8F3' : '#08090B';
     const dv = new Float32Array(N); // the phone's distance from the server line, one value per sample
     let marks = [], W = 0, H = 0, HX = 0, frac = 0, cur = 0, vel = 0, odd = false, base = 0, last = 0, on = false, vis = true, started = false, gL, gS;
     const add = (kind, side, label) => marks.push({ i: N - 1, kind, side, label, t: performance.now() });
-    const TXT = '#C9CCD3'; // labels: ~11:1 on the ink background
+    const TXT = o.light ? '#3C3F47' : '#C9CCD3'; // labels: ~11:1 on the page
     const draw = (now) => {
       cx.clearRect(0, 0, W, H);
       // HX is "now"; history runs left of it
@@ -990,7 +1023,7 @@
           const age = Math.max(0, now - m.t) / 1000;
           if (age < 1.6) { cx.beginPath(); cx.arc(x, y, 5 + age * 26, 0, 7); cx.strokeStyle = LIME; cx.globalAlpha = al * (1 - age / 1.6) * .8; cx.stroke(); cx.globalAlpha = al; }
           cx.beginPath(); cx.arc(x, y, 5.5, 0, 7); cx.fillStyle = LIME; cx.fill();
-        } else { cx.beginPath(); cx.arc(x, y, 3.5, 0, 7); cx.fillStyle = '#08090B'; cx.fill(); cx.strokeStyle = m.side || m.kind === 'branch' ? SKY : LIME; cx.stroke(); }
+        } else { cx.beginPath(); cx.arc(x, y, 3.5, 0, 7); cx.fillStyle = BASE; cx.fill(); cx.strokeStyle = m.side || m.kind === 'branch' ? SKY : LIME; cx.stroke(); }
         // labels fade over a short span only, so they are either legible or gone
         if (m.label) { cx.globalAlpha = Math.min(1, Math.max(0, (x - HX * .1) / (HX * .08))); cx.fillStyle = TXT; cx.textAlign = 'center'; cx.fillText(m.label, x, m.side ? y + 20 : y - 20); }
       }
@@ -998,12 +1031,12 @@
       cx.textAlign = 'left'; cx.globalAlpha = 1; cx.lineWidth = 2;
       const pulse = 7 + 3 * Math.sin(now / 300);
       cx.beginPath(); cx.arc(HX, hy, pulse, 0, 7); cx.fillStyle = '#cdf22b22'; cx.fill();
-      cx.beginPath(); cx.arc(HX, py, 5, 0, 7); cx.fillStyle = o.phase() === 'offline' ? '#08090B' : SKY; cx.fill(); cx.strokeStyle = SKY; cx.stroke();
+      cx.beginPath(); cx.arc(HX, py, 5, 0, 7); cx.fillStyle = o.phase() === 'offline' ? BASE : SKY; cx.fill(); cx.strokeStyle = SKY; cx.stroke();
       cx.beginPath(); cx.arc(HX, hy, 5, 0, 7); cx.fillStyle = LIME; cx.fill();
       // apart: one label per head; together: "server · phone" on one line, each in its own colour
       const apart = py - hy > 14, sw = cx.measureText('server').width;
       cx.fillStyle = TXT; cx.fillText('server', HX + 14, hy);
-      cx.fillStyle = '#A9D5FF'; if (apart) cx.fillText('phone', HX + 14, py); else if (W - HX > 120) cx.fillText(' · phone', HX + 14 + sw, hy);
+      cx.fillStyle = o.light ? '#1F6FBF' : '#A9D5FF'; if (apart) cx.fillText('phone', HX + 14, py); else if (W - HX > 120) cx.fillText(' · phone', HX + 14 + sw, hy);
     };
     const fit = () => {
       const dpr = Math.min(devicePixelRatio || 1, 1.5);
@@ -1043,7 +1076,7 @@
 
   // the hero's timeline: "now" is the right edge of the page content, under the demo card; room right of it for labels
   const ribbon = makeRibbon($('#rib'), {
-    secs: 11, phase: () => phase, k: [10, 22],
+    light: true, secs: 11, phase: () => phase, k: [10, 22],
     head: (W) => Math.min($('.top > .wrap').getBoundingClientRect().right - 16, W - 66),
     y0: (H) => H * .3, amp: (H) => Math.min(H * .42, 190),
   });
@@ -1082,15 +1115,6 @@
       try { if (Number.isInteger(n)) sessionStorage.setItem('syncra-stars', JSON.stringify({ n, at: Date.now() })); } catch {}
     }).catch(() => {});
   }
-
-  const cp = $('#cp'), cpSay = $('#cpSay'), cmd = $('#cmd');
-  cp.addEventListener('click', () => {
-    const text = [...cmd.children].map((s) => s.textContent).join(' && ');
-    const flash = (t) => { cp.textContent = cpSay.textContent = t; setTimeout(() => { cp.textContent = 'Copy'; cpSay.textContent = ''; }, 2000); };
-    // no clipboard access (insecure origin, denied permission): select the text so the visitor can copy it
-    const fallback = () => { getSelection().selectAllChildren(cmd); flash('Selected'); };
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => flash('Copied'), fallback); else fallback();
-  });
 
   /* ---- motion explainer ---- */
   const vid = $('#vid'), scs = [...vid.querySelectorAll('.sc')], vp = $('#vp'), vf = $('#vf'), vm = $('#vm'), vt = $('#vt');
@@ -1199,10 +1223,10 @@
     const pre = sm(clamp((vh * .95 - r.top) / (vh * .6)));
     const pp = prog * 4, k = Math.min(3, Math.floor(pp)), t = sm(clamp((pp - k - .22) / .56));
     const U = clamp(Math.min(innerWidth / 1100, vh / 700), .45, 1.3);
-    stageBg = k === 0 ? BG[1] : mixc(BG[k], BG[k + 1], t); stageA = k === 0 ? t : 1;
+    stageBg = mixc(BG[k], BG[k + 1], t); stageA = k === 0 ? t : 1;
     pin.style.setProperty('--cbg', stageBg);
     pin.style.setProperty('--cfg', mixc(FG[k], FG[k + 1], t));
-    pin.style.setProperty('--bga', k === 0 ? t : 1);
+    pin.style.setProperty('--bga', 1);
     cards.forEach((c, i) => {
       const A = poses[k](i, U, pp), B = poses[k + 1](i, U, pp), m = (f) => mix(A[f], B[f], t);
       c.el.style.transform = 'translate3d(' + m('x') + 'px,' + (m('y') + (1 - pre) * 140 + exit * 90) + 'px,' + m('z') + 'px) rotateX(' + m('rx') + 'deg) rotateY(' + m('ry') + 'deg) rotateZ(' + m('rz') + 'deg) scale(' + m('s') + ')';
@@ -1390,6 +1414,19 @@
   };
   init(); addEventListener('resize', init);
   requestAnimationFrame(draw);
+})();
+
+// nav: the lime pill follows the hovered or focused link
+(() => {
+  const box = document.querySelector('.top nav .links'), pill = box?.querySelector('.pill');
+  if (!pill) return;
+  const to = (a) => {
+    const fresh = pill.style.opacity !== '1'; // appear in place; slide only between links
+    pill.style.cssText = `opacity:1;width:${a.offsetWidth}px;height:${a.offsetHeight}px;transform:translate(${a.offsetLeft}px,${a.offsetTop}px)` + (fresh ? ';transition:opacity .2s' : '');
+  };
+  const off = () => { pill.style.opacity = 0; };
+  box.querySelectorAll('a').forEach((a) => { a.addEventListener('mouseenter', () => to(a)); a.addEventListener('focus', () => to(a)); a.addEventListener('blur', off); });
+  box.addEventListener('mouseleave', off);
 })();
 </script>
 </body>
