@@ -20,13 +20,13 @@ export function Logo({ size = 24 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
       <defs>
-        <clipPath id="syncra-logo-clip">
+        <clipPath id="syncra-logo-clip-1">
           <circle cx="24" cy="32" r="18" />
         </clipPath>
       </defs>
-      <circle cx="24" cy="32" r="18" fill="#faf8f3" />
-      <circle cx="40" cy="32" r="18" fill="#cdf22b" />
-      <circle cx="40" cy="32" r="18" fill="#08090b" clipPath="url(#syncra-logo-clip)" />
+      <circle cx="24" cy="32" r="18" fill="#14130f" />
+      <circle cx="40" cy="32" r="18" fill="#f2562b" stroke="#14130f" strokeWidth="2" />
+      <circle cx="40" cy="32" r="18" fill="#f3efe6" clipPath="url(#syncra-logo-clip-1)" />
     </svg>
   );
 }

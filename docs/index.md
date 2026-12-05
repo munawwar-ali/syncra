@@ -1,7 +1,7 @@
 ---
 layout: home
 hero:
-  name: Syncra
+  name: Syncra Silk
   text: Offline-first sync, self-hosted
   tagline: Built on Yjs. A sync server, tenancy, dashboard and client runtime so your app keeps working with no network.
   actions:

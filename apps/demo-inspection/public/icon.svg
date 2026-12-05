@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Syncra Inspection"><defs><clipPath id="a"><circle cx="192" cy="256" r="144"/></clipPath></defs><rect width="512" height="512" rx="96" fill="#08090b"/><circle cx="192" cy="256" r="144" fill="#faf8f3"/><circle cx="320" cy="256" r="144" fill="#cdf22b"/><circle cx="320" cy="256" r="144" fill="#08090b" clip-path="url(#a)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Syncra Silk">
+  <defs><clipPath id="a"><circle cx="24" cy="32" r="18"/></clipPath></defs>
+  <!-- two replicas -->
+  <circle cx="24" cy="32" r="18" fill="#14130F"/>
+  <circle cx="40" cy="32" r="18" fill="#F2562B" stroke="#14130F" stroke-width="2"/>
+  <!-- the converged state -->
+  <circle cx="40" cy="32" r="18" fill="#F3EFE6" clip-path="url(#a)"/>
+</svg>

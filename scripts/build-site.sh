@@ -4,7 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 rm -rf site && mkdir -p site
-cp site-src/index.html site-src/logo.svg site/ && cp -r site-src/images site-src/logos site-src/vendor site/
+cp site-src/logo.svg site/ && cp -r site-src/images site-src/logos site-src/vendor site/
+node scripts/build-pages.mjs
 pnpm --filter @syncra/dashboard... build
 pnpm --filter @syncra/dashboard exec vite build --base=/dashboard/ --outDir dist-site
 pnpm --filter @syncra/demo-notes... build

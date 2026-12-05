@@ -128,7 +128,7 @@ function Shell() {
       >
         <div className="mb-5 flex items-center gap-2 px-2 text-lg font-bold tracking-tight">
           <Logo size={28} />
-          syncra
+          syncra silk
         </div>
         <ul>
           {NAV.filter((n) => !n.admin || isAdmin(auth.active?.role)).map((n) => (

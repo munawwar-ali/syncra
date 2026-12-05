@@ -1,8 +1,8 @@
 # Comparison
 
-Choose Syncra if you want Yjs-style CRDT documents, self-hosting, and a ready platform. Choose another tool if you need relational sync, queries, or a fully managed service.
+Choose Syncra Silk if you want Yjs-style CRDT documents, self-hosting, and a ready platform. Choose another tool if you need relational sync, queries, or a fully managed service.
 
-| Solution                                 | Strengths                                   | Trade-offs compared with Syncra's niche                                 |
+| Solution                                 | Strengths                                   | Trade-offs compared with Syncra Silk's niche                            |
 | ---------------------------------------- | ------------------------------------------- | ----------------------------------------------------------------------- |
 | Firebase Firestore                       | Mature, offline persistence, huge ecosystem | Hosted, vendor lock-in, field-level last-write-wins conflicts           |
 | Supabase Realtime                        | Excellent Postgres tooling                  | Realtime delivery, not an offline-first merge runtime                   |
@@ -14,7 +14,7 @@ Choose Syncra if you want Yjs-style CRDT documents, self-hosting, and a ready pl
 
 This table is a summary from the project's own research. Check each product's current documentation before deciding.
 
-## Honest limits of Syncra
+## Honest limits of Syncra Silk
 
 - Young project: no production users, no third-party security audit.
 - Measured performance covers a single node on one laptop ([benchmarks](./benchmarks.md)); multi-node behaviour is designed and tested in simulation, not benchmarked.
