@@ -1,8 +1,8 @@
 # FAQ
 
-## Is Syncra a new CRDT?
+## Is Syncra Silk a new CRDT?
 
-No. It uses [Yjs](https://yjs.dev) for all merging. Syncra adds the server, persistence, tenancy, quotas, dashboard and client runtime.
+No. It uses [Yjs](https://yjs.dev) for all merging. Syncra Silk adds the server, persistence, tenancy, quotas, dashboard and client runtime.
 
 ## What delivery guarantees do I get?
 

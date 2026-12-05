@@ -35,11 +35,11 @@ function AuthShell({
     <main className="page-in mx-auto mt-14 max-w-sm px-4">
       <div className="mb-6 flex items-center gap-2 rounded-card bg-ink px-4 py-3 text-lg font-bold tracking-tight text-ivory">
         <Logo size={28} />
-        syncra
+        syncra silk
       </div>
       <div className="rounded-card border border-line bg-surface p-6 shadow-[6px_6px_0_var(--lime)]">
         <h1 className="mb-1 text-2xl font-extrabold tracking-tight">{title}</h1>
-        <p className="mb-6 text-muted">Syncra, the self-hostable sync engine.</p>
+        <p className="mb-6 text-muted">Syncra Silk, the self-hostable sync engine.</p>
         {children}
         <p className="mt-4 text-muted">{footer}</p>
       </div>

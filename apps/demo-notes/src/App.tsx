@@ -42,18 +42,18 @@ function Login({ onLogin }: { onLogin: (u: DemoUser) => void }) {
       <div className="mb-6 flex items-center gap-2 rounded-card bg-ink px-4 py-3 text-lg font-bold tracking-tight text-ivory">
         <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
           <defs>
-            <clipPath id="syncra-logo-clip-login">
+            <clipPath id="syncra-logo-clip-1">
               <circle cx="24" cy="32" r="18" />
             </clipPath>
           </defs>
-          <circle cx="24" cy="32" r="18" fill="#faf8f3" />
-          <circle cx="40" cy="32" r="18" fill="#cdf22b" />
-          <circle cx="40" cy="32" r="18" fill="#08090b" clipPath="url(#syncra-logo-clip-login)" />
+          <circle cx="24" cy="32" r="18" fill="#14130f" />
+          <circle cx="40" cy="32" r="18" fill="#f2562b" stroke="#14130f" strokeWidth="2" />
+          <circle cx="40" cy="32" r="18" fill="#f3efe6" clipPath="url(#syncra-logo-clip-1)" />
         </svg>
         syncra <span className="font-normal text-ivory/60">notes</span>
       </div>
       <div className="rounded-card border border-line bg-surface p-6 shadow-[6px_6px_0_var(--lime)]">
-        <h1 className="mb-1 text-2xl font-extrabold tracking-tight">Syncra Notes</h1>
+        <h1 className="mb-1 text-2xl font-extrabold tracking-tight">Syncra Silk Notes</h1>
         <p className="mb-6 text-muted">
           Pick a name and a color. No password needed for this demo.
         </p>
@@ -149,13 +149,13 @@ function Workspace({ user, onLogout }: { user: DemoUser; onLogout: () => void })
           <div className="flex items-center gap-2 font-bold tracking-tight">
             <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
               <defs>
-                <clipPath id="syncra-logo-clip">
+                <clipPath id="syncra-logo-clip-2">
                   <circle cx="24" cy="32" r="18" />
                 </clipPath>
               </defs>
-              <circle cx="24" cy="32" r="18" fill="#faf8f3" />
-              <circle cx="40" cy="32" r="18" fill="#cdf22b" />
-              <circle cx="40" cy="32" r="18" fill="#08090b" clipPath="url(#syncra-logo-clip)" />
+              <circle cx="24" cy="32" r="18" fill="#14130f" />
+              <circle cx="40" cy="32" r="18" fill="#f2562b" stroke="#14130f" strokeWidth="2" />
+              <circle cx="40" cy="32" r="18" fill="#f3efe6" clipPath="url(#syncra-logo-clip-2)" />
             </svg>
             syncra <span className="font-normal text-ivory/60">notes</span>
           </div>

@@ -90,7 +90,7 @@ The logger (pino) redacts `Authorization` and `Cookie` headers and any `password
 
 ## Not implemented / limits
 
-- No end-to-end encryption. The server reads document contents in clear (to merge, snapshot, materialise JSON views and run time travel). Data is not encrypted at rest by Syncra beyond the secrets above; use disk or database encryption.
+- No end-to-end encryption. The server reads document contents in clear (to merge, snapshot, materialise JSON views and run time travel). Data is not encrypted at rest by Syncra Silk beyond the secrets above; use disk or database encryption.
 - No TLS termination in the application. Run behind a TLS-terminating proxy.
 - No `Origin` check on WebSocket upgrades; authentication relies on the token.
 - No per-user revocation of client tokens before expiry. Keep TTLs short; deactivating the tenant or rotating its secret invalidates all of its tokens within the 60 s cache.
